@@ -1,0 +1,7 @@
+- name: Copy netplan file
+  ansible.builtin.template:
+    src: netplan.yml.j2
+    dest: /etc/netplan/netplan-ansible01.yaml
+    mode: '0600'                        
+  when: net_info[0].con_name in ansible_facts.interfaces
+  notify: Netplan apply

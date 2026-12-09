@@ -1,0 +1,10 @@
+---
+ - name: Setup nic ip
+   community.general.nmcli:
+     type: ethernet
+     conn_name: "{{ item.con_name }}"
+     ifname:  "{{ item.con_name }}"
+     ip4: "{{ item.ip_addr }}"
+     state: present 
+   loop: "{{ net_info }}"
+   when: item.con_name in ansible_facts.interfaces

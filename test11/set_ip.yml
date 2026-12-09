@@ -1,0 +1,23 @@
+---
+- hosts: tnode1.com
+  vars:
+    fedora_os:
+      - Rocky
+    ubuntu_os:
+      - Ubuntu
+    net_info:
+      - con_name: enp0s8
+        ip_addr: 192.168.20.11/24
+
+  tasks:
+    - name: Rocky network ip Setting
+      ansible.builtin.include_role:
+        name: myrole.nmcli
+      when: ansible_facts.distribution in fedora_os
+
+    - name: Ubuntu network ip Setting
+      ansible.builtin.include_role:
+        name: myrole.netplan
+      when: ansible_facts.distribution in ubuntu_os
+
+
